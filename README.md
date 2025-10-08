@@ -1,4 +1,4 @@
-# Week 6 Assignment - 3D SceneView with Interactive Features
+# Week 6 Assignment - ArcGIS API Objects
 
 **Student:** Jonathan Munroe  
 **Course:** GIST 5300 - Intro to Web GIS  
