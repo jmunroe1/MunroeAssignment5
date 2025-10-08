@@ -13,6 +13,71 @@
       margin: 0;
       width: 100%;
       height: 100%;
+      font-family: Arial, sans-serif;
+    }
+    
+    /* Search box styling */
+    .search-container {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      min-width: 250px;
+    }
+    
+    .search-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    
+    .search-input:focus {
+      outline: none;
+      border-color: #007acc;
+    }
+    
+    .search-results {
+      max-height: 150px;
+      overflow-y: auto;
+      margin-top: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background: white;
+      display: none;
+    }
+    
+    .search-result-item {
+      padding: 10px;
+      border-bottom: 1px solid #f1f1f1;
+      cursor: pointer;
+    }
+    
+    .search-result-item:hover {
+      background-color: #f8f9fa;
+    }
+    
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+    
+    .search-note {
+      font-size: 12px;
+      color: #666;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -27,7 +92,81 @@
 
   <div id="map" class="map">
   </div>
+  
+  <div class="search-container">
+    <div class="search-title">🔍 City Search</div>
+    <input type="text" id="citySearch" class="search-input" placeholder="Type a city name..." autocomplete="off">
+    <div id="searchResults" class="search-results"></div>
+    <div class="search-note">Search from 60+ major US cities</div>
+  </div>
 
+  <script>
+    const citySearchInput = document.getElementById('citySearch');
+    const searchResults = document.getElementById('searchResults');
+    
+    function searchCities(query) {
+      if (!query || query.length < 2) {
+        searchResults.style.display = 'none';
+        return;
+      }
+      
+      const matches = [];
+      const searchTerm = query.toLowerCase();
+      
+      for (const [cityKey, cityData] of Object.entries(usCities)) {
+        const cityName = cityData.city.toLowerCase();
+        const stateName = cityData.state.toLowerCase();
+        
+        if (cityName.includes(searchTerm) || stateName.includes(searchTerm)) {
+          matches.push({
+            key: cityKey,
+            data: cityData
+          });
+        }
+      }
+      
+      displaySearchResults(matches.slice(0, 5));
+    }
+    
+    function displaySearchResults(matches) {
+      if (matches.length === 0) {
+        searchResults.innerHTML = '<div class="search-result-item">No cities found</div>';
+        searchResults.style.display = 'block';
+        return;
+      }
+      
+      const resultsHtml = matches.map(match => {
+        return `
+          <div class="search-result-item" onclick="goToCity('${match.key}')">
+            ${match.data.city}, ${match.data.state}
+          </div>
+        `;
+      }).join('');
+      
+      searchResults.innerHTML = resultsHtml;
+      searchResults.style.display = 'block';
+    }
+    
+    function goToCity(cityKey) {
+      if (window.zoomToCity) {
+        window.zoomToCity(cityKey);
+      }
+      searchResults.style.display = 'none';
+      citySearchInput.value = usCities[cityKey].city + ', ' + usCities[cityKey].state;
+    }
+    
+    citySearchInput.addEventListener('input', function() {
+      searchCities(this.value);
+    });
+    
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.search-container')) {
+        searchResults.style.display = 'none';
+      }
+    });
+    
+    window.goToCity = goToCity;
+  </script>
 
 </body>
 
