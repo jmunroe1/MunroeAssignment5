@@ -10,7 +10,7 @@ This assignment demonstrates the implementation of a 3D web mapping application 
 
 ## Live Demo
 
-**View the interactive map:** [https://jmunroe1.github.io/MunroeAssignment5/week6Assignment/week6Assignment/](https://jmunroe1.github.io/MunroeAssignment5/week6Assignment/week6Assignment/)
+**View the interactive map:** [https://jmunroe1.github.io/MunroeAssignment5/week6Assignment/](https://jmunroe1.github.io/MunroeAssignment5/week6Assignment/)
 
 
 ## Featured Locations
